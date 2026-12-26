@@ -1,6 +1,7 @@
+#include <ctype.h>
 #include <stdio.h>
 
-   char showMenu() {
+   int showMenu(void) {
 
     char productCODE;
 
@@ -11,9 +12,11 @@
     printf("W - Water pump\n");
 
     printf("\nEnter product code: ");
-    scanf(" %c", & productCODE);
+    if (scanf(" %c", &productCODE) != 1) {
+        return EOF;
+    }
 
-    return productCODE;
+    return toupper((unsigned char)productCODE);
 
    }
 
@@ -81,7 +84,7 @@
     int minWatt[4] = {0,0,150,200};
     int maxVolt[4] = {24,48,48,48};
     int minVolt[4] = {5,12,12,24};
-    char productCODE;
+    int productCODE;
     int deviceVOLT,batteryVOLT,inverterAMP,panelWATT;
     char choice;
 	int i;
@@ -92,6 +95,9 @@
         do {
 
         productCODE = showMenu();
+        if (productCODE == EOF) {
+            return 0;
+        }
         if (productCODE != code[0] && productCODE != code[1] && productCODE != code[2] && productCODE != code[3]) {
             printf("Invalid code entered! Pls try again.\n");
         } else {
